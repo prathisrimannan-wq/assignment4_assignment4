@@ -1,0 +1,6 @@
+
+float temperature[1000];
+int humidity[1000];
+char status[1000][8];
+enum kind packetType[1000];
+
