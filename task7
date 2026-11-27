@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+struct account {
+    int number;
+    float balance;
+};
+
+struct account addInterest(struct account a, float rate)
+{
+    a.balance = a.balance + a.balance * rate / 100;
+    return a;
+}
+
+int main(void)
+{
+    struct account list[3] = {
+        {101, 5000}, {102, 12000}, {103, 800}
+    };
+
+    for (int i = 0; i < 3; i++)
+        list[i] = addInterest(list[i], 4);
+
+    printf("Account Number\tBalance\n");
+    for (int i = 0; i < 3; i++)
+        printf("%d\t\t%.2f\n", list[i].number, list[i].balance);
+
+    return 0;
+}
+
